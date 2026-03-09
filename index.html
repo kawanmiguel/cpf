@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de CPF Válido</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 Gerador de CPF Válido</h1>
+        
+        <div class="cpf-box">
+            <div id="cpfGerado">000.000.000-00</div>
+        </div>
+
+        <button class="btn" onclick="gerarCPF()">Gerar Novo CPF</button>
+        <button class="btn copy-btn" onclick="copiarCPF()">Copiar CPF</button>
+
+        <div class="info-box">
+            <h3>📌 Critérios para validar um CPF:</h3>
+            <p>1️⃣ <strong>Formato:</strong> 11 dígitos numéricos (ex: 123.456.789-09)</p>
+            <p>2️⃣ <strong>Não pode ter todos os dígitos iguais</strong> (ex: 111.111.111-11 é inválido)</p>
+            <p>3️⃣ <strong>Cálculo do 1º dígito verificador:</strong></p>
+            <div class="validacao-info">
+                • Multiplicar cada um dos 9 primeiros dígitos por 10,9,8,7,6,5,4,3,2<br>
+                • Somar os resultados<br>
+                • Calcular o resto da divisão por 11<br>
+                • Se o resto for menor que 2, o dígito é 0; senão, é 11 - resto
+            </div>
+            <p>4️⃣ <strong>Cálculo do 2º dígito verificador:</strong></p>
+            <div class="validacao-info">
+                • Mesmo processo, mas incluindo o 1º dígito verificador<br>
+                • Multiplicar por 11,10,9,8,7,6,5,4,3,2
+            </div>
+            
+            <a href="https://www.4devs.com.br/validador_cpf" target="_blank" class="link-validacao">
+                ✅ Validar CPF em site externo
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
